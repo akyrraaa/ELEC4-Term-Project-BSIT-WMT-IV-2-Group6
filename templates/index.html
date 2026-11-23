@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="layout">
+<div class="col">
+<section>
+    <h2>Menu</h2>
+    <table>
+        <thead>
+            <tr><th>Item</th><th>Price</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+            {% for item in menu %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>₱{{ "%.2f"|format(item.price) }}</td>
+                <td>{{ "Available" if item.available else "Unavailable" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section>
+    <h2>Add to order</h2>
+    <form method="POST" action="{{ url_for('add') }}" class="add-form">
+        <label>Item
+            <select name="item_id">
+                {% for item in menu %}
+                <option value="{{ item.item_id }}">{{ item.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Quantity
+            <input type="text" name="quantity" value="1" inputmode="numeric">
+        </label>
+        <button type="submit">Add to order</button>
+    </form>
+</section>
+</div>
+
+<div class="col">
+<section class="order-card">
+    <h2>Your order</h2>
+    {% if lines %}
+    <div class="order-scroll">
+    <table>
+        <thead>
+            <tr><th>Item</th><th>Price</th><th>Qty</th><th>Line total</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for line in lines %}
+            <tr>
+                <td>{{ line.name }}</td>
+                <td>₱{{ "%.2f"|format(line.price) }}</td>
+                <td>{{ line.quantity }}</td>
+                <td>₱{{ "%.2f"|format(line.line_total) }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('remove', item_id=line.item_id) }}">
+                        <button type="submit" class="small">Remove</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr><th colspan="3">Grand total</th><th>₱{{ "%.2f"|format(total) }}</th><th></th></tr>
+        </tfoot>
+    </table>
+    </div>
+    <form method="POST" action="{{ url_for('reset') }}">
+        <button type="submit" class="secondary">Clear order</button>
+    </form>
+    {% else %}
+    <p>Your order is empty. Pick an item above to start.</p>
+    {% endif %}
+</section>
+</div>
+</div>
+{% endblock %}

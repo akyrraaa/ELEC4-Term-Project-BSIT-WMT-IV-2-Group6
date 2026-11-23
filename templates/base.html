@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Mini Food Ordering{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <span class="logo">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/>
+                    <path d="M17 21V3c-2.5 1.5-3.5 4.5-3.5 8H17"/>
+                </svg>
+            </span>
+            <h1>Mini Food Ordering</h1>
+        </div>
+    </header>
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <dialog id="notice" class="modal">
+                {% for category, message in messages %}
+                <div class="modal-body {{ category }}">
+                    <span class="modal-icon">{{ "!" if category == "error" else "✓" }}</span>
+                    <p>{{ message }}</p>
+                </div>
+                {% endfor %}
+                <form method="dialog">
+                    <button type="submit">OK</button>
+                </form>
+            </dialog>
+            <script>
+                var notice = document.getElementById("notice");
+                function closeNotice() {
+                    notice.classList.add("closing");
+                    setTimeout(function () { notice.close(); }, 200);
+                }
+                notice.showModal();
+                notice.addEventListener("cancel", function (e) { e.preventDefault(); closeNotice(); });
+                notice.addEventListener("click", function (e) { if (e.target === notice) { closeNotice(); } });
+                notice.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); closeNotice(); });
+            </script>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
