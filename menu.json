@@ -1,0 +1,8 @@
+[
+    {"id": 1, "name": "Chicken Adobo", "price": 85, "available": true},
+    {"id": 2, "name": "Pork Sinigang", "price": 95, "available": true},
+    {"id": 3, "name": "Pancit Canton", "price": 60, "available": true},
+    {"id": 4, "name": "Lumpiang Shanghai", "price": 50, "available": true},
+    {"id": 5, "name": "Halo-Halo", "price": 70, "available": true},
+    {"id": 6, "name": "Leche Flan", "price": 45, "available": false}
+]
